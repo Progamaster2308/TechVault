@@ -139,18 +139,3 @@ docker compose restart backend
 docker compose down                     # apagar (conserva datos)
 docker compose down -v                  # apagar y BORRAR la base de datos
 ```
-
-## 7. Solución de problemas
-
-| Síntoma | Causa / solución |
-|---|---|
-| `port is already allocated` | Otro programa usa 5173, 8000. Ciérralo o cambia el puerto del host en `docker-compose.yml` (ej. `"8001:8000"`). |
-| Página de React en blanco | Vite no escucha en `0.0.0.0`. Ya está resuelto con `--host 0.0.0.0` en el Dockerfile y `host: true` en `vite.config.js`. |
-| Error CORS en la consola del navegador | Revisa `CORS_ALLOWED_ORIGINS` en `.env` (debe incluir `http://localhost:5173`). |
-| Backend reinicia con `Can't connect to MySQL` | MySQL aún inicializa; espera. Ver `docker compose logs db`. |
-| Cambié contraseñas de MySQL en `.env` y ya no conecta | MySQL solo crea usuarios la **primera** vez. Ejecuta `docker compose down -v` y vuelve a levantar (borra datos). |
-| No se ven cambios en el frontend (Windows) | Ya se usa `usePolling`; si persiste, `docker compose restart frontend`. |
-
-## 8. ¿Qué pasó con el código TypeScript original?
-
-El repositorio original contenía un **prototipo en Node.js/Express + TypeScript** (`src/*.ts`) que *simulaba* la API de Django con datos en memoria (se perdían al reiniciar) y no tenía frontend en React ni base de datos MySQL. Para cumplir la práctica se reescribió como un backend **Django real** con MySQL, conservando los mismos endpoints, campos, cuentas de prueba y correcciones de seguridad, y se creó el frontend en **React + Vite**. El prototipo se conserva como referencia en `legacy/express-prototype/` y está excluido de las imágenes Docker.
