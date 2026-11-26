@@ -1,0 +1,27 @@
+# --- Secretos: el .env real NUNCA se sube a GitHub ---
+.env
+.env.*
+!.env.example
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.sqlite3
+backend/staticfiles/
+backend/media/
+
+# --- Node / Vite ---
+node_modules/
+dist/
+.vite/
+npm-debug.log*
+
+# --- IDE / SO ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

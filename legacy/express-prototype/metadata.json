@@ -1,0 +1,8 @@
+{
+  "name": "Django JWT Online Store API",
+  "description": "RESTful API with JWT authentication, category and product management, and dynamic pricing strategies.",
+  "permissions": [],
+  "capabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

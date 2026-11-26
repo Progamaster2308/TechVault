@@ -1,0 +1,37 @@
+# .dockerignore de la raíz (aplica si algún build usa la raíz como contexto).
+# Cada servicio tiene además su propio .dockerignore en backend/ y frontend/,
+# que es el que Docker usa porque el "context" de cada build es su carpeta.
+
+# Dependencias y entornos
+**/node_modules/
+**/__pycache__/
+**/*.py[cod]
+**/.venv/
+**/venv/
+**/env/
+
+# Builds, cachés y logs
+**/dist/
+**/build/
+**/.vite/
+**/staticfiles/
+**/*.log
+**/*.sqlite3
+
+# Secretos
+.env
+**/.env
+!**/.env.example
+
+# Git / IDE / SO
+.git/
+.gitignore
+.gitattributes
+.vscode/
+.idea/
+**/.DS_Store
+**/Thumbs.db
+
+# Código heredado y documentación que no se ejecuta
+legacy/
+docs/

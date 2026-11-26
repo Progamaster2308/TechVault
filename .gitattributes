@@ -1,0 +1,6 @@
+# Fuerza finales de línea LF para que los scripts y archivos de configuración
+# funcionen igual dentro de los contenedores Linux aunque se clone en Windows.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
